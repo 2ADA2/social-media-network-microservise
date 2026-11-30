@@ -1,3 +1,5 @@
+import 'dotenv/config';
+
 interface DataInterface {
   name: string,
   age: number,
@@ -9,4 +11,4 @@ const data: DataInterface = {
   age: 10,
 }
 
-console.log(data.name, data.age);
+console.log(data.name, data.age, process.env.SOCIAL_API_URL);
