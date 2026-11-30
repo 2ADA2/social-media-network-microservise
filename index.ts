@@ -1,14 +1,21 @@
 import 'dotenv/config';
+import express from 'express';
+import { postsRouter } from './src/posts/posts.controller.js';
 
-interface DataInterface {
-  name: string,
-  age: number,
-  role?: string,
+const app = express();
+
+async function main() {
+  app.use(express.json());
+
+  app.use('/api', postsRouter);
+
+  app.use((_req, res) => {
+    res.status(404).json({ message: "Not Found" });
+  });
+
+  app.listen(process.env.PORT, () => {
+    console.log(`Service is working on port ${process.env.PORT}`);
+  });
 }
 
-const data: DataInterface = {
-  name: "ada",
-  age: 10,
-}
-
-console.log(data.name, data.age, process.env.SOCIAL_API_URL);
+main();
