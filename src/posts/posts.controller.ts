@@ -6,7 +6,7 @@ const router = Router();
 const postsService = new PostsService();
 
 
-router.get('/posts/:id', async (req, res) => {
+router.get('/:id', async (req, res) => {
   const postId = req.params.id;
   const post = await postsService.getPostById(+postId);
 
