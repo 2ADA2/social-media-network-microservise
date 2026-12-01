@@ -13,6 +13,5 @@ export async function getAllGroups () {
     throw new Error(result.errors[0].message);
   }
 
-  console.log(result);
   return result;
 }
